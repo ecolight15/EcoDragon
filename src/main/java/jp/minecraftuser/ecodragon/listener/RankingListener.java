@@ -1047,7 +1047,7 @@ public class RankingListener extends ListenerFrame {
     }
 
     public void setFirst() {
-        first = false;
+        first = true;
     }
 
     /**
@@ -1069,13 +1069,14 @@ public class RankingListener extends ListenerFrame {
 
         // 暫定終了処理
         // 一回やったらもうやらない
-        if ((!force) && (first)) {
+        if ((!force) && (!first)) {
             log.info("一回終了済み");
             return false;
         }
 
         // 開始条件チェック
         if ((force) || checkEnderDragon(world)) {
+            first = false;
             curWorld = world;
             round = conf.getInt("roundmax");
             ecoDragonUserList.clearMap();

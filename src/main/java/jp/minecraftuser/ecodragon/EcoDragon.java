@@ -82,6 +82,7 @@ public class EcoDragon extends PluginFrame {
         conf.registerInt("fishing-saddle-bonus");
         conf.registerInt("before-world-border");
         conf.registerArrayString("stopworld");
+        conf.registerArrayString(TEMP_STOPWORLD_KEY);
         registerPluginConfig(conf);
         // 賞状
         conf = new CertificateConfig(this, "certificate.yml", "certificate");
